@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>You Got This - SNBT Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-dTRYjBvJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BpF-u-e0.css">
+</head>
+<body>
+  <!-- Canvas for Starfield / Parallax Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Floating Controls -->
+  <div id="floating-controls" class="hidden">
+    <button id="mute-btn" class="control-btn" title="Mute/Unmute Audio">🔊</button>
+    <button id="exit-btn" class="control-btn" title="Keluar">❌</button>
+  </div>
+
+  <div id="app">
+    <!-- Click to continue overlay -->
+    <div id="click-overlay" class="hidden">
+      <p class="pulse-text">Klik di mana saja...</p>
+    </div>
+
+    <!-- Scene Opening: Black Screen -->
+    <section id="scene-opening" class="scene active-scene">
+      <div class="typing-container">
+        <!-- Span for Typed.js -->
+        <h1 id="opening-text"></h1>
+      </div>
+    </section>
+
+    <!-- Scene 1: Perjalanan -->
+    <section id="scene-1" class="scene hidden">
+      <div class="text-container">
+        <h2 class="fade-text" id="s1-t1">Aku tahu…</h2>
+        <h2 class="fade-text" id="s1-t2">Perjalanan kamu nggak gampang</h2>
+        <h2 class="fade-text" id="s1-t3">Capek, ragu, bahkan hampir nyerah…</h2>
+      </div>
+    </section>
+
+    <!-- Scene 2: Relatable Moment -->
+    <section id="scene-2" class="scene hidden">
+      <div class="text-container">
+        <h2 class="glow-text">Pernah ngerasa kayak gini?</h2>
+        <div class="button-group">
+          <button class="choice-btn">😩 Capek banget</button>
+          <button class="choice-btn">😔 Takut gagal</button>
+          <button class="choice-btn">😶 Nggak yakin diri</button>
+        </div>
+        <p id="s2-response" class="hidden glow-text response-text">Dan kamu tetap lanjut sampai sekarang.</p>
+      </div>
+    </section>
+
+    <!-- Scene 3 & 4: Personal Hit & Confidence -->
+    <section id="scene-3-4" class="scene hidden">
+      <div class="text-container">
+        <h2 class="fade-text" id="s3-t1">Aku masih ingat…</h2>
+        <h2 class="fade-text" id="s3-t2">Kamu pernah bilang mau nyerah</h2>
+        <h2 class="fade-text" id="s3-t3">Tapi lihat kamu sekarang.</h2>
+        <br/>
+        <h1 class="strong-glow-text fade-text" id="s4-t1">Denger ya…</h1>
+        <h2 class="strong-glow-text fade-text" id="s4-t2">Kamu lebih siap dari yang kamu kira.</h2>
+        <h2 class="strong-glow-text fade-text" id="s4-t3">Soal sulit? Semua juga ngerasain.</h2>
+        <h2 class="strong-glow-text fade-text highlight" id="s4-t4">Yang beda… kamu nggak nyerah.</h2>
+      </div>
+    </section>
+
+    <!-- Scene 5: Countdown -->
+    <section id="scene-5" class="scene hidden">
+      <div class="text-container">
+        <h2 class="glow-text">SNBT tinggal…</h2>
+        <div id="countdown" class="countdown-display">
+          <div class="time-box">
+            <span id="cd-hours">00</span>
+            <small>Jam</small>
+          </div>
+          <span class="separator">:</span>
+          <div class="time-box">
+            <span id="cd-minutes">00</span>
+            <small>Menit</small>
+          </div>
+          <span class="separator">:</span>
+          <div class="time-box">
+            <span id="cd-seconds">00</span>
+            <small>Detik</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Core Message -->
+    <section id="scene-6" class="scene hidden">
+      <div class="text-container core-message">
+        <h2 class="fade-text" id="s6-t1">Aku bangga sama kamu.</h2>
+        <h2 class="fade-text" id="s6-t2">Serius.</h2>
+        <br/>
+        <h2 class="fade-text" id="s6-t3">Apapun hasilnya nanti…</h2>
+        <h2 class="fade-text" id="s6-t4">Itu nggak nentuin seberapa berharganya kamu.</h2>
+        <br/>
+        <h2 class="fade-text" id="s6-t5">Tapi jujur…</h2>
+        <h1 class="strong-glow-text fade-text" id="s6-t6">Aku yakin kamu bisa.</h1>
+      </div>
+    </section>
+
+    <!-- Scene 7: Calm Before Battle -->
+    <section id="scene-7" class="scene hidden">
+      <div class="text-container">
+        <h2 class="fade-text" id="s7-t1">Sekarang…</h2>
+        <h2 class="fade-text" id="s7-t2">Istirahat ya.</h2>
+        <h2 class="fade-text" id="s7-t3">Besok tinggal kasih yang terbaik.</h2>
+        <button id="final-btn" class="hidden primary-btn">Siap?</button>
+      </div>
+    </section>
+
+    <!-- Final Scene: WOW MOMENT -->
+    <section id="scene-final" class="scene hidden">
+      <div class="text-container">
+        <h1 class="super-glow bounce-text" id="final-t1">YOU GOT THIS.</h1>
+        <h2 class="super-glow bounce-text sub-glow" id="final-t2">AKU PERCAYA SAMA KAMU.</h2>
+      </div>
+    </section>
+  </div>
+
+  <!-- Exit Screen Container -->
+  <div id="exit-screen" class="hidden">
+    <h2 class="exit-text">Selamat istirahat.<br>Semoga berhasil besok!</h2>
+  </div>
+
+</body>
+</html>
